@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Screenshots with grim + slurp + satty. No HyDE / grimblast dependency.
-# In test mode output goes to static-rice/run/screenshots, not ~/Pictures.
+# In test mode output goes to XDG_STATE_HOME/static-rice/screenshots, not ~/Pictures.
 set -u
 DATA="${STATIC_RICE_DATA:-$(cd "$(dirname "$0")/.." && pwd)}"
 CONF="${STATIC_RICE_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}}"
-STATE="$DATA/run"
+STATE="${STATIC_RICE_STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/static-rice}"
 mkdir -p "$STATE"
 
 OUT="$HOME/Pictures"
 if [ "${STATIC_RICE_TEST:-0}" = "1" ]; then
-  OUT="$DATA/run/screenshots"
+  OUT="$STATE/screenshots"
 fi
 mkdir -p "$OUT"
 TARGET="$OUT/Screenshot-%Y%m%d-%H%M%S.png"

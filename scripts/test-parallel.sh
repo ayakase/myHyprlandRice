@@ -12,6 +12,8 @@ export STATIC_RICE_DATA="$DATA"
 TEST_W="${STATIC_RICE_TEST_W:-1280}"
 TEST_H="${STATIC_RICE_TEST_H:-800}"
 TEST_SCALE="${STATIC_RICE_TEST_SCALE:-1}"
+STATE="${STATIC_RICE_STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/static-rice-test}"
+export STATIC_RICE_STATE="$STATE"
 
 if [ -z "${WAYLAND_DISPLAY:-}" ]; then
   echo "Launch this from inside your running Hyprland session." >&2
@@ -27,7 +29,7 @@ if command -v pgrep >/dev/null && pgrep -f "^Hyprland -c $CONF_FILE" >/dev/null 
   exit 1
 fi
 
-mkdir -p "$DATA/run"
+mkdir -p "$STATE/run"
 cat <<EOF
 ==============================================================================
  STATIC RICE — nested test session
@@ -43,10 +45,11 @@ dbus-run-session -- env \
   STATIC_RICE_TEST_SCALE="$TEST_SCALE" \
   STATIC_RICE_CONFIG="$CONF" \
   STATIC_RICE_DATA="$DATA" \
+  STATIC_RICE_STATE="$STATE" \
   HYPRLAND_CONFIG="$CONF_FILE" \
   Hyprland -c "$CONF_FILE" &
 NESTED_PID=$!
-printf '%s\n' "$NESTED_PID" >"$DATA/run/nested.pid"
+printf '%s\n' "$NESTED_PID" >"$STATE/run/nested.pid"
 
 # Shrink the nested compositor's host window.
 nested_hypr_pid=""
@@ -61,7 +64,7 @@ if [ -n "${nested_hypr_pid:-}" ] && command -v jq >/dev/null 2>&1; then
   for _ in $(seq 1 20); do
     addr=$(hyprctl clients -j 2>/dev/null |
       jq -r --argjson p "$nested_hypr_pid" \
-        '.[] | select(.pid == $p or .class == "aquamarine") | .address' |
+        '.[] | select(.pid == $p) | .address' |
       head -n1 || true)
     [ -n "$addr" ] && break
     sleep 0.25
@@ -70,7 +73,11 @@ if [ -n "${nested_hypr_pid:-}" ] && command -v jq >/dev/null 2>&1; then
     hyprctl eval "local w=hl.get_window(\"address:$addr\"); if w then if not w.floating then hl.dispatch(hl.dsp.window.float({action='toggle',window=w})) end; hl.dispatch(hl.dsp.window.resize({window=w,x=$TEST_W,y=$TEST_H,exact=true})); hl.dispatch(hl.dsp.window.center({window=w})) end" >/dev/null 2>&1 || true
     echo "Preview window resized to ${TEST_W}x${TEST_H} at scale ${TEST_SCALE}."
 
+    # A tiled host may apply its final geometry just after the window maps;
+    # repeat once so the preview stays floating at the requested size.
     sleep 0.5
+    hyprctl eval "local w=hl.get_window(\"address:$addr\"); if w then hl.dispatch(hl.dsp.window.resize({window=w,x=$TEST_W,y=$TEST_H,exact=true})); hl.dispatch(hl.dsp.window.center({window=w})) end" >/dev/null 2>&1 || true
+
     nested_socket=$(hyprctl instances -j 2>/dev/null |
       jq -r --argjson p "$nested_hypr_pid" '.[] | select(.pid == $p) | .wl_socket' |
       head -n1 || true)

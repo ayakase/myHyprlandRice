@@ -3,8 +3,9 @@
 set -u
 DATA="${STATIC_RICE_DATA:-$(cd "$(dirname "$0")/.." && pwd)}"
 CONF="${STATIC_RICE_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}}"
-PIDS="$DATA/run/pids"
-LOG="$DATA/run/session.log"
+STATE="${STATIC_RICE_STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/static-rice}"
+PIDS="$STATE/pids"
+LOG="$STATE/session.log"
 
 for f in "$PIDS"/*.pid; do
   [ -f "$f" ] || continue

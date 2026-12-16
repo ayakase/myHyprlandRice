@@ -14,6 +14,8 @@ local CONF = os.getenv("STATIC_RICE_CONFIG")
     or (HOME .. "/.config")
 local XDG_DATA = os.getenv("XDG_DATA_HOME") or (HOME .. "/.local/share")
 local DATA = os.getenv("STATIC_RICE_DATA") or (XDG_DATA .. "/static-rice")
+local XDG_STATE = os.getenv("XDG_STATE_HOME") or (HOME .. "/.local/state")
+local STATE = os.getenv("STATIC_RICE_STATE") or (XDG_STATE .. "/static-rice")
 local BIN = DATA .. "/bin"
 
 -- ----------------------------------------------------------------------------
@@ -35,6 +37,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("KITTY_CONFIG_DIRECTORY", CONF .. "/kitty")
 hl.env("STATIC_RICE_CONFIG", CONF)
 hl.env("STATIC_RICE_DATA", DATA)
+hl.env("STATIC_RICE_STATE", STATE)
 hl.env("XDG_DATA_DIRS", DATA .. ":" .. (os.getenv("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"))
 hl.env("PATH", (os.getenv("PATH") or "") .. ":" .. BIN)
 

@@ -3,7 +3,7 @@
 set -u
 DATA="${STATIC_RICE_DATA:-$(cd "$(dirname "$0")/.." && pwd)}"
 CONF="${STATIC_RICE_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}}"
-STATE="$DATA/run"
+STATE="${STATIC_RICE_STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/static-rice}"
 PIDS="$STATE/pids"
 LOG="$STATE/session.log"
 mkdir -p "$PIDS" "$STATE"

@@ -4,15 +4,17 @@ set -u
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 CONF="$REPO/home/.config"
 DATA="$REPO/home/.local/share/static-rice"
+STATE="${STATIC_RICE_STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/static-rice-test}"
+export STATIC_RICE_STATE="$STATE"
 
-if [ -f "$DATA/run/nested.pid" ]; then
-  pid=$(cat "$DATA/run/nested.pid" 2>/dev/null || true)
+if [ -f "$STATE/run/nested.pid" ]; then
+  pid=$(cat "$STATE/run/nested.pid" 2>/dev/null || true)
   if [ -n "${pid:-}" ] && kill -0 "$pid" 2>/dev/null; then
     kill "$pid" 2>/dev/null || true
     sleep 0.5
     kill -9 "$pid" 2>/dev/null || true
   fi
-  : >"$DATA/run/nested.pid"
+  : >"$STATE/run/nested.pid"
 fi
 
 pkill -f "^Hyprland -c $CONF/hypr/hyprland.lua" 2>/dev/null || true

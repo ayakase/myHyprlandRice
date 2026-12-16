@@ -11,9 +11,9 @@ if [ -z "${WAYLAND_DISPLAY:-}" ]; then
 fi
 
 inst=$(hyprctl instances -j 2>/dev/null || true)
-SIG=$(printf '%s' "$inst" | jq -r --arg live "$WAYLAND_DISPLAY" '.[] | select(.wl_socket != $live) | .instance' 2>/dev/null | head -n1)
-WS=$(printf '%s' "$inst" | jq -r --arg live "$WAYLAND_DISPLAY" '.[] | select(.wl_socket != $live) | .wl_socket' 2>/dev/null | head -n1)
-PID=$(printf '%s' "$inst" | jq -r --arg live "$WAYLAND_DISPLAY" '.[] | select(.wl_socket != $live) | .pid' 2>/dev/null | head -n1)
+SIG=$(printf '%s' "$inst" | jq -r --arg live "$WAYLAND_DISPLAY" '[.[] | select(.wl_socket != $live)] | sort_by(.time) | last | .instance // empty' 2>/dev/null)
+WS=$(printf '%s' "$inst" | jq -r --arg live "$WAYLAND_DISPLAY" '[.[] | select(.wl_socket != $live)] | sort_by(.time) | last | .wl_socket // empty' 2>/dev/null)
+PID=$(printf '%s' "$inst" | jq -r --arg live "$WAYLAND_DISPLAY" '[.[] | select(.wl_socket != $live)] | sort_by(.time) | last | .pid // empty' 2>/dev/null)
 
 if [ -z "${SIG:-}" ]; then
   echo "No nested preview is running. Start it first:" >&2
