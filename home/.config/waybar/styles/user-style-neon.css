@@ -1,0 +1,229 @@
+/* User custom styles */
+
+/* Reduce spacing between pills to 2/3 of default (1em -> 0.67em) */
+window#waybar.top #pill,
+window#waybar.bottom #pill {
+    margin: 0.3em 0.67em;
+}
+
+#mpris,
+#custom-media {
+    padding-right: 4px;
+    min-width: 65px;
+}
+
+#custom-media.stopped {
+    color: #6272A4; /* Muted */
+}
+
+#custom-cava {
+    padding-left: 4px;
+    font-size: 13px;
+    min-width: 42px;
+}
+
+#custom-fanrpm {
+    padding-left: 6px;
+    color: #8BE9FD; /* Soft Cyan */
+}
+
+#battery {
+    padding-right: 6px;
+}
+
+#battery.warning {
+    color: #FFB86C;
+}
+
+#battery.critical {
+    color: #FF5555;
+}
+
+/* High usage / temperature colors — light & high-contrast red */
+#custom-temps {
+    padding: 0 4px;
+}
+
+#custom-cpuinfo.temp-80,
+#custom-gpuinfo.temp-80,
+#custom-temps.temp-80 {
+    color: #FF7B72;
+}
+
+#custom-cpuinfo.temp-85,
+#custom-gpuinfo.temp-85,
+#custom-temps.temp-85 {
+    color: #FF6666;
+}
+
+#custom-cpuinfo.temp-90,
+#custom-cpuinfo.temp-95,
+#custom-cpuinfo.temp-100,
+#custom-gpuinfo.temp-90,
+#custom-gpuinfo.temp-95,
+#custom-gpuinfo.temp-100,
+#custom-temps.temp-90 {
+    color: #FF5555; /* Dracula Vibrant Red */
+}
+
+#cpu.critical,
+#memory.critical,
+#temperature.critical,
+#custom-cpuinfo.critical,
+#custom-gpuinfo.critical {
+    color: #FF5555;
+}
+
+#cpu.warning,
+#memory.warning,
+#temperature.warning {
+    color: #FFB86C; /* Dracula Orange */
+}
+
+
+
+/* Electric / Cyberpunk Neon — high-vibrancy pill outlines (Balanced Warm & Cool, No Duplicates) */
+
+#pill.left1 {
+    box-shadow: inset 0 0 0 2px #BF00FF; /* Electric Purple [Cool] */
+}
+
+#pill.powerprofile {
+    box-shadow: inset 0 0 0 2px #FF6600; /* Electric Orange [Warm] */
+}
+
+#pill.left2 {
+    box-shadow: inset 0 0 0 2px #00FFFF; /* Electric Cyan [Cool] */
+}
+
+#pill.cava {
+    box-shadow: inset 0 0 0 2px #FF0055; /* Electric Crimson Red [Warm] */
+    min-width: 115px;
+}
+
+#pill.network {
+    box-shadow: inset 0 0 0 2px #00FF44; /* Electric Lime Green [Cool/Vibrant] */
+    min-width: 175px;
+}
+
+#network {
+    padding: 0 6px;
+}
+
+#tray {
+    padding: 0 4px;
+}
+
+#custom-pp-saver,
+#custom-pp-balanced,
+#custom-pp-performance {
+    padding: 0 4px;
+    font-size: 11px;
+}
+
+#custom-pp-saver.active {
+    color: #50FA7B; /* Dracula Green */
+}
+
+#custom-pp-saver.inactive {
+    color: #6272A4;
+    opacity: 0.45;
+}
+
+#custom-pp-balanced.active {
+    color: #8BE9FD; /* Dracula Cyan */
+}
+
+#custom-pp-balanced.inactive {
+    color: #6272A4;
+    opacity: 0.45;
+}
+
+#custom-pp-performance.active {
+    color: #FF5555; /* Dracula Red */
+}
+
+#custom-pp-performance.inactive {
+    color: #6272A4;
+    opacity: 0.45;
+}
+
+#custom-pp-saver:hover,
+#custom-pp-balanced:hover,
+#custom-pp-performance:hover {
+    opacity: 1;
+}
+
+#pill.bluetooth {
+    box-shadow: inset 0 0 0 2px #0077FF; /* Electric Royal Blue [Cool] */
+}
+
+#custom-bluetooth-battery {
+    padding: 0 4px;
+}
+
+#pill.openrouter {
+    box-shadow: inset 0 0 0 2px #00E5A0; /* Electric Emerald [Cool] */
+}
+
+#custom-openrouter {
+    padding: 0 4px;
+}
+
+#custom-openrouter.unavailable {
+    color: #6272A4; /* Muted, matches other inactive states */
+}
+
+#pill.center {
+    box-shadow: inset 0 0 0 2px #E0E7FF; /* Electric Silver White [Center] */
+}
+
+/* Uniform workspace buttons — equal width, no wobble/bounce on switch */
+#workspaces button {
+    padding-left: 0.6em;
+    padding-right: 0.6em;
+    margin-left: 0.15em;
+    margin-right: 0.15em;
+    min-width: 1.8em;
+    animation: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+#workspaces button.active {
+    background: @wb-act-bg;
+    color: @wb-act-fg;
+    padding-left: 0.6em;
+    padding-right: 0.6em;
+    margin-left: 0.15em;
+    margin-right: 0.15em;
+    min-width: 1.8em;
+    animation: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+#workspaces button:hover {
+    background: @wb-hvr-bg;
+    color: @wb-hvr-fg;
+    padding-left: 0.6em;
+    padding-right: 0.6em;
+    margin-left: 0.15em;
+    margin-right: 0.15em;
+    min-width: 1.8em;
+    animation: none;
+}
+
+#pill.right1 {
+    box-shadow: inset 0 0 0 2px #FFE600; /* Cyberpunk Yellow [Warm] */
+}
+
+#pill.right2 {
+    box-shadow: inset 0 0 0 2px #FF0099; /* Hot Magenta Pink [Warm] */
+}
+
+#pill.right3 {
+    box-shadow: inset 0 0 0 2px #00FF44; /* Green */
+}
+
+#pill.right4 {
+    box-shadow: inset 0 0 0 2px #FF0055; /* Red */
+}

@@ -1,0 +1,41 @@
+{
+    "label": "lock",
+    "action": "hyprlock -c $STATIC_RICE_CONFIG/hypr/hyprlock.conf",
+    "text": "Lock",
+    "keybind": "l"
+}
+
+{
+    "label": "logout",
+    "action": "hyprctl dispatch exit",
+    "text": "Logout",
+    "keybind": "e"
+}
+
+{
+    "label": "suspend",
+    "action": "sh -c 'hyprlock -c $STATIC_RICE_CONFIG/hypr/hyprlock.conf & sleep 0.4; systemctl suspend'",
+    "text": "Suspend",
+    "keybind": "u"
+}
+
+{
+    "label": "shutdown",
+    "action": "systemctl poweroff",
+    "text": "Shutdown",
+    "keybind": "s"
+}
+
+{
+    "label": "hibernate",
+    "action": "systemctl hibernate",
+    "text": "Hibernate",
+    "keybind": "h"
+}
+
+{
+    "label": "reboot",
+    "action": "systemctl reboot",
+    "text": "Reboot",
+    "keybind": "r"
+}

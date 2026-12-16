@@ -1,0 +1,360 @@
+{
+    "battery": {
+        "states": {},
+        "format": "{icon} {capacity}%",
+        "rotate": 0,
+        "format-charging": " {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-alt": "{time} {icon}",
+        "format-icons": [
+            "󰂎",
+            "󰁺",
+            "󰁻",
+            "󰁼",
+            "󰁽",
+            "󰁾",
+            "󰁿",
+            "󰂀",
+            "󰂁",
+            "󰂂",
+            "󰁹"
+        ]
+    },
+    "cpu": {
+        "interval": 10,
+        "format": "󰍛 {usage}%",
+        "rotate": 0,
+        "format-alt": "{icon0}{icon1}{icon2}{icon3}",
+        "format-icons": [
+            "▁",
+            "▂",
+            "▃",
+            "▄",
+            "▅",
+            "▆",
+            "▇",
+            "█"
+        ]
+    },
+    "memory": {
+        "states": {
+            "critical": 90,
+            "high": 60,
+            "medium": 30,
+            "low": 0
+        },
+        "interval": 30,
+        "format": "{icon} {used:0.1f}G",
+        "format-alt": "{icon} {percentage}%",
+        "format-icons": {
+            "critical": "",
+            "high": "󰓅",
+            "medium": "󰾅",
+            "low": "󰾆"
+        },
+        "rotate": 0,
+        "max-length": 10,
+        "tooltip": true,
+        "tooltip-format": "󰾆 Memory usage: {percentage}%\n Used: {used:0.2f} GiB / {total:0.2f} GiB\n󰍛 Available: {avail:0.2f} GiB\n Swap used: {swapUsed:0.2f} GiB / {swapTotal:0.2f} GiB ({swapPercentage}%)"
+    },
+    "clock": {
+        "format": "{:%R 󰃭 %d·%m·%y}",
+        "format-alt": "{:%I:%M %p}"
+    },
+    "backlight": {
+        "rotate": 0,
+        "format": "{icon} {percent}%",
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+        ],
+        "on-scroll-up": "brightnessctl set 1%+",
+        "on-scroll-down": "brightnessctl set 1%-",
+        "min-length": 6,
+        "tooltip": true,
+        "tooltip-format": "Backlight level: {icon} {percent}%"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}",
+        "rotate": 0,
+        "format-muted": "",
+        "on-click": "pavucontrol-qt -t 3 || pavucontrol -t 3",
+        "on-click-right": "pavucontrol-qt -t 3 || pavucontrol -t 3",
+        "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+        "tooltip-format": "{icon} {desc} // {volume}%",
+        "scroll-step": 5,
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        }
+    },
+    "pulseaudio#microphone": {
+        "format": "{format_source}",
+        "rotate": 0,
+        "format-source": "󰍬",
+        "format-source-muted": "",
+        "on-click": "pavucontrol-qt -t 4 || pavucontrol -t 4",
+        "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-",
+        "tooltip-format": "{format_source} {source_desc} // {source_volume}%",
+        "scroll-step": 5
+    },
+    "hyprland/workspaces": {
+        "all-outputs": true,
+        "active-only": false,
+        "disable-scroll": false,
+        "tooltip": false,
+        "on-scroll-up": "hyprctl dispatch workspace e-1",
+        "on-scroll-down": "hyprctl dispatch workspace e+1",
+        "persistent-workspaces": {}
+    },
+    "privacy": {
+        "icon-spacing": 5,
+        "transition-duration": 250,
+        "modules": [
+            {
+                "type": "screenshare",
+                "tooltip": true
+            },
+            {
+                "type": "audio-in",
+                "tooltip": true
+            }
+        ],
+        "ignore-monitor": true,
+        "ignore": [
+            {
+                "type": "audio-in",
+                "name": "cava"
+            },
+            {
+                "type": "screenshare",
+                "name": "obs"
+            }
+        ]
+    },
+    "tray": {
+        "spacing": 5
+    },
+    "layer": "top",
+    "output": [
+        "*"
+    ],
+    "height": 38,
+    "fixed-center": true,
+    "exclusive": true,
+    "reload_style_on_change": true,
+    "modules-left": [
+        "group/pill#left1",
+        "group/pill#powerprofile",
+        "group/pill#left2",
+        "group/pill#cava"
+    ],
+    "group/pill#left1": {
+        "orientation": "inherit",
+        "modules": [
+            "battery",
+            "cpu",
+            "memory",
+            "custom/temps",
+            "custom/fanrpm"
+        ]
+    },
+    "custom/temps": {
+        "exec": "python3 $STATIC_RICE_DATA/waybar/scripts/temps.py",
+        "return-type": "json",
+        "interval": 2,
+        "tooltip": true
+    },
+    "custom/fanrpm": {
+        "exec": "python3 $STATIC_RICE_DATA/waybar/scripts/fanrpm.py",
+        "return-type": "json",
+        "interval": 2,
+        "tooltip": true
+    },
+    "group/pill#left2": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/caffeine",
+            "clock"
+        ]
+    },
+    "custom/caffeine": {
+        "exec": "python3 $STATIC_RICE_DATA/waybar/scripts/caffeine.py",
+        "on-click": "python3 $STATIC_RICE_DATA/waybar/scripts/caffeine.py --toggle",
+        "return-type": "json",
+        "interval": 5,
+        "signal": 8,
+        "tooltip": true
+    },
+    "group/pill#cava": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/media",
+            "custom/cava"
+        ]
+    },
+    "custom/media": {
+        "exec": "python3 $STATIC_RICE_DATA/waybar/scripts/mediastatus.py",
+        "return-type": "json",
+        "format": "{}",
+        "restart-interval": 2,
+        "tooltip": true,
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl position 1-",
+        "on-scroll-down": "playerctl position 1+"
+    },
+    "custom/cava": {
+        "format": "{0}",
+        "exec": "python3 $STATIC_RICE_DATA/bin/cava.py waybar --width 6 --stb 3 --json",
+        "restart-interval": 1,
+        "hide-empty": false,
+        "return-type": "json",
+        "tooltip": true,
+        "on-click": "pkill -f \"$STATIC_RICE_DATA/bin/cava.py waybar\""
+    },
+    "modules-center": [
+        "group/pill#center"
+    ],
+    "group/pill#center": {
+        "orientation": "inherit",
+        "modules": [
+            "hyprland/workspaces"
+        ]
+    },
+    "modules-right": [
+        "group/pill#openrouter",
+        "group/pill#bluetooth",
+        "group/pill#right1",
+        "group/pill#network",
+        "group/pill#right2"
+    ],
+    "group/pill#powerprofile": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/pp-saver",
+            "custom/pp-balanced",
+            "custom/pp-performance"
+        ]
+    },
+    "custom/pp-saver": {
+        "exec": "python3 $STATIC_RICE_DATA/waybar/scripts/powerprofile.py saver",
+        "return-type": "json",
+        "interval": 2,
+        "signal": 9,
+        "tooltip": true,
+        "on-click": "python3 $STATIC_RICE_DATA/waybar/scripts/powerprofile.py set power-saver"
+    },
+    "custom/pp-balanced": {
+        "exec": "python3 $STATIC_RICE_DATA/waybar/scripts/powerprofile.py balanced",
+        "return-type": "json",
+        "interval": 2,
+        "signal": 9,
+        "tooltip": true,
+        "on-click": "python3 $STATIC_RICE_DATA/waybar/scripts/powerprofile.py set balanced"
+    },
+    "custom/pp-performance": {
+        "exec": "python3 $STATIC_RICE_DATA/waybar/scripts/powerprofile.py performance",
+        "return-type": "json",
+        "interval": 2,
+        "signal": 9,
+        "tooltip": true,
+        "on-click": "python3 $STATIC_RICE_DATA/waybar/scripts/powerprofile.py set performance"
+    },
+    "group/pill#openrouter": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/openrouter"
+        ]
+    },
+    "custom/openrouter": {
+        "exec": "python3 $STATIC_RICE_DATA/waybar/scripts/openrouter.py",
+        "return-type": "json",
+        "interval": 180,
+        "tooltip": true
+    },
+    "group/pill#bluetooth": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/bluetooth-battery"
+        ]
+    },
+    "custom/bluetooth-battery": {
+        "exec": "python3 $STATIC_RICE_DATA/waybar/scripts/bluetooth-battery.py",
+        "return-type": "json",
+        "format": "{}",
+        "restart-interval": 3,
+        "tooltip": true,
+        "on-click": "pkill -SIGUSR1 -f static-rice/data/waybar/scripts/bluetooth-battery.py",
+        "on-click-right": "blueman-manager"
+    },
+    "group/pill#right1": {
+        "orientation": "inherit",
+        "modules": [
+            "backlight",
+            "pulseaudio",
+            "pulseaudio#microphone",
+            "custom/updates",
+            "custom/keybindhint"
+        ]
+    },
+    "custom/updates": {
+        "exec": "python3 $STATIC_RICE_DATA/bin/updates.py",
+        "return-type": "json",
+        "format": "{0}",
+        "rotate": 0,
+        "interval": 86400,
+        "tooltip": true,
+        "signal": 20
+    },
+    "custom/keybindhint": {
+        "format": " ",
+        "tooltip-format": " Keybinds",
+        "rotate": 0,
+        "on-click": "bash $STATIC_RICE_DATA/bin/show-keybinds.sh"
+    },
+    "group/pill#network": {
+        "orientation": "inherit",
+        "modules": [
+            "network"
+        ]
+    },
+    "network": {
+        "interval": 1,
+        "tooltip": true,
+        "format-wifi": "  {essid}  <span foreground='#a6da95'> {bandwidthDownBytes:>}</span>  <span foreground='#eed49f'> {bandwidthUpBytes:>}</span>",
+        "format-ethernet": "󰈀 {ifname}  <span foreground='#a6da95'> {bandwidthDownBytes:>}</span>  <span foreground='#eed49f'> {bandwidthUpBytes:>}</span>",
+        "format-linked": "󰈀 {ifname} (No IP)  <span foreground='#a6da95'> {bandwidthDownBytes:>}</span>  <span foreground='#eed49f'> {bandwidthUpBytes:>}</span>",
+        "format-disconnected": "󰤭  Offline",
+        "tooltip-format": "Network: <big><b>{essid}</b></big> ({signalStrength}%) \nSignal: <b>{signaldBm}dBm</b>\nFrequency: <b>{frequency}MHz</b>\nInterface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\n⇣ {bandwidthDownBytes}  ⇡ {bandwidthUpBytes}",
+        "tooltip-format-wifi": "Network: <big><b>{essid}</b></big> ({signalStrength}%) \nSignal: <b>{signaldBm}dBm</b>\nFrequency: <b>{frequency}MHz</b>\nInterface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\n⇣ {bandwidthDownBytes}  ⇡ {bandwidthUpBytes}",
+        "tooltip-format-ethernet": "Interface: <b>{ifname}</b> 󰈀\nIP: <b>{ipaddr}/{cidr}</b>\n⇣ {bandwidthDownBytes}  ⇡ {bandwidthUpBytes}",
+        "tooltip-format-disconnected": "Disconnected"
+    },
+    "group/pill#right2": {
+        "orientation": "inherit",
+        "modules": [
+            "privacy",
+            "tray"
+        ]
+    }
+}

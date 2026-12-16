@@ -1,0 +1,343 @@
+/* ==========================================================================
+   CLEAN ISLANDS — Catppuccin Macchiato
+   - no neon per-pill outlines
+   - one translucent island per bar section, same modules as before
+   - subtle border/shadow, active workspace accent, muted metadata
+   ========================================================================== */
+
+@define-color clean-bg rgba(30, 32, 48, 0.74);
+@define-color clean-bg-soft rgba(30, 32, 48, 0.55);
+@define-color clean-border rgba(54, 58, 79, 0.85);
+@define-color clean-fg #cad3f5;
+@define-color clean-muted #8087a2;
+@define-color clean-dim #6e738d;
+@define-color clean-accent #c6a0f6;
+@define-color clean-blue #b7bdf8;
+@define-color clean-green #a6da95;
+@define-color clean-yellow #eed49f;
+@define-color clean-orange #f5a97f;
+@define-color clean-red #ed8796;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "JetBrainsMono Nerd Font";
+    font-size: 10px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @clean-fg;
+}
+
+/* --- the three islands ---------------------------------------------------- */
+window#waybar.top .modules-left,
+window#waybar.top .modules-center,
+window#waybar.top .modules-right {
+    background: @clean-bg;
+    border: 1px solid @clean-border;
+    border-radius: 14px;
+    margin: 3px 6px;
+    padding: 0 7px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+window#waybar.bottom .modules-left,
+window#waybar.bottom .modules-center,
+window#waybar.bottom .modules-right {
+    background: @clean-bg;
+    border: 1px solid @clean-border;
+    border-radius: 14px;
+    margin: 3px 6px;
+    padding: 0 7px;
+}
+
+.modules-center {
+    padding: 0 9px;
+}
+
+/* --- neutralize the old per-group pills ---------------------------------- */
+window#waybar #pill,
+window#waybar #leaf,
+window#waybar #leaf-inverse,
+window#waybar #leaf-up,
+window#waybar #leaf-down,
+window#waybar #leaf-left,
+window#waybar #leaf-right,
+window#waybar #pill-left,
+window#waybar #pill-right,
+window#waybar #pill-up,
+window#waybar #pill-down,
+window#waybar #pill-in,
+window#waybar #pill-out,
+window#waybar.top #pill,
+window#waybar.top #leaf,
+window#waybar.top #leaf-inverse,
+window#waybar.top #leaf-up,
+window#waybar.top #leaf-down,
+window#waybar.top #leaf-left,
+window#waybar.top #leaf-right,
+window#waybar.top #pill-left,
+window#waybar.top #pill-right,
+window#waybar.top #pill-up,
+window#waybar.top #pill-down,
+window#waybar.top #pill-in,
+window#waybar.top #pill-out {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+/* --- spacing inside the islands ------------------------------------------ */
+window#waybar.top label.module,
+window#waybar.bottom label.module {
+    padding: 0 5px;
+    margin: 0;
+}
+
+window#waybar.top .modules-left label.module,
+window#waybar.top .modules-right label.module {
+    color: @clean-fg;
+}
+
+#battery,
+#cpu,
+#memory,
+#clock,
+#backlight,
+#pulseaudio,
+#pulseaudio.microphone,
+#network,
+#custom-temps,
+#custom-fanrpm,
+#custom-caffeine,
+#custom-media,
+#custom-cava,
+#custom-openrouter,
+#custom-bluetooth-battery,
+#custom-updates,
+#custom-keybindhint,
+#custom-pp-saver,
+#custom-pp-balanced,
+#custom-pp-performance,
+#privacy {
+    padding: 0 5px;
+    margin: 0;
+}
+
+#custom-cava {
+    padding-left: 4px;
+    font-size: 13px;
+    min-width: 42px;
+    color: @clean-blue;
+}
+
+#custom-media {
+    padding-right: 4px;
+    min-width: 65px;
+}
+
+#custom-media.stopped {
+    color: @clean-dim;
+}
+
+#custom-openrouter.unavailable {
+    color: @clean-dim;
+}
+
+#battery {
+    padding-right: 6px;
+}
+
+#custom-temps {
+    padding: 0 4px;
+}
+
+#custom-fanrpm {
+    padding-left: 6px;
+    color: @clean-blue;
+}
+
+/* --- workspaces ----------------------------------------------------------- */
+#workspaces {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+#workspaces button {
+    padding: 1px 8px;
+    margin: 3px 1px;
+    min-width: 20px;
+    border-radius: 9px;
+    background: transparent;
+    color: @clean-muted;
+    box-shadow: none;
+    text-shadow: none;
+    animation: none;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+#workspaces button.active {
+    background: @clean-accent;
+    color: #181926;
+    font-weight: 600;
+    padding: 1px 8px;
+    margin: 3px 1px;
+    min-width: 20px;
+    border-radius: 9px;
+    animation: none;
+}
+
+#workspaces button:hover {
+    background: rgba(198, 160, 246, 0.18);
+    color: @clean-fg;
+    padding: 1px 8px;
+    margin: 3px 1px;
+    min-width: 20px;
+    border-radius: 9px;
+    animation: none;
+}
+
+#workspaces button.urgent {
+    background: @clean-red;
+    color: #181926;
+}
+
+/* --- status colours kept functional but muted ---------------------------- */
+#battery.charging {
+    color: @clean-green;
+}
+
+#battery.warning {
+    color: @clean-yellow;
+}
+
+#battery.critical {
+    color: @clean-red;
+}
+
+#cpu.critical,
+#memory.critical,
+#temperature.critical {
+    color: @clean-red;
+}
+
+#cpu.warning,
+#memory.warning,
+#temperature.warning {
+    color: @clean-yellow;
+}
+
+#custom-cpuinfo.temp-80,
+#custom-gpuinfo.temp-80,
+#custom-temps.temp-80 {
+    color: @clean-orange;
+}
+
+#custom-cpuinfo.temp-85,
+#custom-gpuinfo.temp-85,
+#custom-temps.temp-85 {
+    color: @clean-red;
+}
+
+#custom-cpuinfo.temp-90,
+#custom-cpuinfo.temp-95,
+#custom-cpuinfo.temp-100,
+#custom-gpuinfo.temp-90,
+#custom-gpuinfo.temp-95,
+#custom-gpuinfo.temp-100,
+#custom-temps.temp-90 {
+    color: @clean-red;
+}
+
+#custom-pp-saver.active {
+    color: @clean-green;
+}
+
+#custom-pp-balanced.active {
+    color: @clean-blue;
+}
+
+#custom-pp-performance.active {
+    color: @clean-red;
+}
+
+#custom-pp-saver.inactive,
+#custom-pp-balanced.inactive,
+#custom-pp-performance.inactive {
+    color: @clean-dim;
+    opacity: 0.42;
+}
+
+#custom-pp-saver:hover,
+#custom-pp-balanced:hover,
+#custom-pp-performance:hover {
+    opacity: 1;
+}
+
+/* --- tray / privacy ------------------------------------------------------- */
+#tray {
+    padding: 0 4px;
+}
+
+#tray menu * {
+    min-height: 1.6em;
+}
+
+#privacy {
+    padding: 0 4px;
+}
+
+/* --- tooltip / menus ------------------------------------------------------ */
+tooltip {
+    background: #181926;
+    color: @clean-fg;
+    border: 1px solid @clean-border;
+    border-radius: 10px;
+    padding: 8px 10px;
+}
+
+tooltip * {
+    background: transparent;
+    border: none;
+}
+
+window.popup decoration {
+    border: 1px solid @clean-border;
+    border-radius: 10px;
+}
+
+menu {
+    background-color: #181926;
+    border: 1px solid @clean-border;
+    border-radius: 10px;
+}
+
+menu menuitem {
+    border-radius: 8px;
+    transition: 0.18s;
+}
+
+menu menuitem:hover {
+    background-color: @clean-accent;
+    color: #181926;
+}
+
+/* --- tiny fade for tooltips/menus ---------------------------------------- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+tooltip,
+menu {
+    animation-name: fadeIn;
+    animation-duration: 0.18s;
+    animation-timing-function: ease-out;
+    animation-iteration-count: 1;
+}

@@ -1,0 +1,57 @@
+/* Static rice — frozen wlogout style 2 (values hardcoded for this panel). */
+* {
+    background-image: none;
+    font-size: 32px;
+}
+
+@import "../waybar/styles/theme.css";
+
+window { background-color: transparent; }
+
+button {
+    color: white;
+    background-color: @main-bg;
+    outline-style: none;
+    border: none;
+    border-width: 0px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 10%;
+    border-radius: 0px;
+    box-shadow: none;
+    text-shadow: none;
+    animation: gradient_f 20s ease-in infinite;
+}
+button:focus { background-color: @wb-act-bg; background-size: 20%; }
+button:hover {
+    background-color: @wb-hvr-bg;
+    background-size: 25%;
+    border-radius: 50px;
+    animation: gradient_f 20s ease-in infinite;
+    transition: all 0.3s cubic-bezier(.55,0.0,.28,1.682);
+}
+button:hover#lock     { border-radius: 50px 50px 0px 50px; margin: 240px 0px 0px 615px; }
+button:hover#logout   { border-radius: 50px 0px 50px 50px; margin: 0px 0px 240px 615px; }
+button:hover#shutdown { border-radius: 50px 50px 50px 0px; margin: 240px 615px 0px 0px; }
+button:hover#reboot   { border-radius: 0px 50px 50px 50px; margin: 0px 615px 240px 0px; }
+
+#lock {
+    background-image: image(url("icons/lock_white.png"), url("/usr/share/wlogout/icons/lock.png"));
+    border-radius: 80px 0px 0px 0px;
+    margin: 300px 0px 0px 673px;
+}
+#logout {
+    background-image: image(url("icons/logout_white.png"), url("/usr/share/wlogout/icons/logout.png"));
+    border-radius: 0px 0px 0px 80px;
+    margin: 0px 0px 300px 673px;
+}
+#shutdown {
+    background-image: image(url("icons/shutdown_white.png"), url("/usr/share/wlogout/icons/shutdown.png"));
+    border-radius: 0px 80px 0px 0px;
+    margin: 300px 673px 0px 0px;
+}
+#reboot {
+    background-image: image(url("icons/reboot_white.png"), url("/usr/share/wlogout/icons/reboot.png"));
+    border-radius: 0px 0px 80px 0px;
+    margin: 0px 673px 300px 0px;
+}

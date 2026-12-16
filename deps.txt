@@ -1,0 +1,60 @@
+# Runtime dependencies (Arch/CachyOS package names)
+# Compositor / session
+hyprland
+hyprpolkitagent
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+
+# Bar / notifications / launcher / lock
+waybar
+dunst
+rofi
+kitty
+hyprlock
+hypridle
+hyprsunset
+wlogout
+
+# Wallpaper / clipboard / screenshots
+awww
+cliphist
+wl-clip-persist
+grim
+slurp
+satty
+hyprpicker
+wl-clipboard
+
+# Hardware / media
+brightnessctl
+playerctl
+wireplumber
+pipewire-pulse
+pavucontrol
+network-manager-applet
+blueman
+udiskie
+power-profiles-daemon
+
+# Utilities used by modules/scripts
+jq
+python
+python-gobject
+ttf-jetbrains-mono-nerd
+ttf-cascadia-code-nerd
+ttf-mononoki-nerd
+cantarell-fonts
+tela-circle-icon-theme
+bibata-cursor-theme
+
+# Theme / Qt
+catppuccin-gtk-theme-macchiato   # package name varies by distro
+qt5ct
+qt6ct
+kvantum
+
+# System update widget
+pacman-contrib                  # provides checkupdates
+
+# Optional
+btop

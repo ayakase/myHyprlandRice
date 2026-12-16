@@ -1,0 +1,6 @@
+/* Static rice — clean Catppuccin-Macchiato islands.
+ * Styles live next to this file, so no absolute user paths are needed.
+ */
+@import "styles/theme.css";
+@import "styles/defaults.css";
+@import "styles/user-style.css";

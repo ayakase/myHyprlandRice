@@ -1,0 +1,13 @@
+{
+    "label": "lock",
+    "action": "hyprlock -c $STATIC_RICE_CONFIG/hypr/hyprlock.conf",
+    "text": "Lock preview",
+    "keybind": "l"
+}
+
+{
+    "label": "logout",
+    "action": "hyprctl dispatch exit",
+    "text": "Exit preview",
+    "keybind": "e"
+}
