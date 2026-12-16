@@ -70,13 +70,17 @@ if [ -n "${nested_hypr_pid:-}" ] && command -v jq >/dev/null 2>&1; then
     sleep 0.25
   done
   if [ -n "${addr:-}" ]; then
-    hyprctl eval "local w=hl.get_window(\"address:$addr\"); if w then if not w.floating then hl.dispatch(hl.dsp.window.float({action='toggle',window=w})) end; hl.dispatch(hl.dsp.window.resize({window=w,x=$TEST_W,y=$TEST_H,exact=true})); hl.dispatch(hl.dsp.window.center({window=w})) end" >/dev/null 2>&1 || true
-    echo "Preview window resized to ${TEST_W}x${TEST_H} at scale ${TEST_SCALE}."
-
-    # A tiled host may apply its final geometry just after the window maps;
-    # repeat once so the preview stays floating at the requested size.
-    sleep 0.5
-    hyprctl eval "local w=hl.get_window(\"address:$addr\"); if w then hl.dispatch(hl.dsp.window.resize({window=w,x=$TEST_W,y=$TEST_H,exact=true})); hl.dispatch(hl.dsp.window.center({window=w})) end" >/dev/null 2>&1 || true
+    # This Hyprland build parses `hyprctl dispatch` as Lua, so use eval with
+    # hl.dsp. Retry: the host may map the window before its surface settles.
+    for _ in $(seq 1 10); do
+      hyprctl eval "local w=hl.get_window(\"address:$addr\"); if w then if not w.floating then hl.dispatch(hl.dsp.window.float({action='toggle',window=w})) end; hl.dispatch(hl.dsp.window.resize({window=w,x=$TEST_W,y=$TEST_H,exact=true})); hl.dispatch(hl.dsp.window.center({window=w})) end" >/dev/null 2>&1 || true
+      sleep 0.4
+      size=$(hyprctl clients -j 2>/dev/null |
+        jq -r --arg a "$addr" '.[] | select(.address == $a) | "\(.size[0])x\(.size[1])"' |
+        head -n1 || true)
+      [ "$size" = "${TEST_W}x${TEST_H}" ] && break
+    done
+    echo "Preview window resized to ${TEST_W}x${TEST_H} at scale ${TEST_SCALE} (actual: ${size:-unknown})."
 
     nested_socket=$(hyprctl instances -j 2>/dev/null |
       jq -r --argjson p "$nested_hypr_pid" '.[] | select(.pid == $p) | .wl_socket' |
