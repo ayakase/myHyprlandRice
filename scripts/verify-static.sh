@@ -53,7 +53,7 @@ for h in sorted(set(hits)): print('  FAIL private path:',h)
 print(f'  {len(set(hits))} file(s)')
 sys.exit(1 if hits else 0)
 PY
-[ $? -eq 0 ] && ok "no /home/lunaprism paths" || FAIL=$((FAIL+1))
+[ $? -eq 0 ] && ok "no private home paths" || FAIL=$((FAIL+1))
 
 echo "== Symlinks =="
 while IFS= read -r l; do
