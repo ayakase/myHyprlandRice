@@ -105,3 +105,15 @@ backup before removing only the files listed in its manifest.
 ## Credits / license
 
 GPL-3.0. See `LICENSE` and `CREDITS.md` (HyDE, Catppuccin).
+
+## Before publishing publicly
+
+- `home/.local/share/static-rice/assets/wallpaper.jpg` is the original
+  Windows XP “Bliss” wallpaper from the source machine. It is fine for a
+  private repo, but replace it with an open-licensed image (or exclude it)
+  before public distribution.
+- `screenshots/waybar-clean.png` is sanitized (Wi-Fi SSID and OpenRouter
+  balance are blurred). Replace it with your own preview if you change the
+  wallpaper.
+- This rice is derived from HyDE (GPL-3.0); keep `LICENSE` and `CREDITS.md`.
+
