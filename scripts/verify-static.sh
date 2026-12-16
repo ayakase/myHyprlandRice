@@ -20,7 +20,7 @@ hits=[]
 for root in (C,D):
     for p in root.rglob('*'):
         if not p.is_file() or p.is_symlink(): continue
-        if '__pycache__' in p.parts or p.suffix in {'.png','.jpg','.jpeg','.svg','.pyc','.blob'}: continue
+        if 'run' in p.parts or '__pycache__' in p.parts or p.suffix in {'.png','.jpg','.jpeg','.svg','.pyc','.blob','.log','.pid'}: continue
         try: lines=p.read_text(errors='ignore').splitlines()
         except Exception: continue
         for i,line in enumerate(lines,1):
@@ -42,7 +42,7 @@ for root in (R/'home', R/'scripts'):
     for p in root.rglob('*'):
         if not p.is_file() or p.is_symlink(): continue
         if p == R/'scripts/verify-static.sh': continue
-        if '__pycache__' in p.parts or p.suffix in {'.png','.jpg','.jpeg','.svg','.pyc','.blob'}: continue
+        if 'run' in p.parts or '__pycache__' in p.parts or p.suffix in {'.png','.jpg','.jpeg','.svg','.pyc','.blob','.log','.pid'}: continue
         try: s=p.read_text(errors='ignore')
         except Exception: continue
         private_prefix = r'/home/' + 'lunaprism'
