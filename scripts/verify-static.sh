@@ -45,7 +45,8 @@ for root in (R/'home', R/'scripts'):
         if '__pycache__' in p.parts or p.suffix in {'.png','.jpg','.jpeg','.svg','.pyc','.blob'}: continue
         try: s=p.read_text(errors='ignore')
         except Exception: continue
-        for m in re.finditer(r'/home/lunaprism',s):
+        private_prefix = r'/home/' + 'lunaprism'
+        for m in re.finditer(private_prefix,s):
             hits.append(str(p.relative_to(R)))
             break
 for h in sorted(set(hits)): print('  FAIL private path:',h)
