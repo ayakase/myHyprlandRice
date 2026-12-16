@@ -69,7 +69,8 @@ preview at scale 1, and skips hypridle (system-wide suspend). It does not touch
 - Exit: `SUPER + DELETE` inside the nested window.
 - Emergency: `bash scripts/teardown.sh`.
 - Safe test keys: click the preview, press `SUPER + SHIFT + F12`, then use
-  unmodified keys (`t` kitty, `a` rofi, `n` notification, `l` lock preview…).
+  unmodified keys (`t` kitty, `a` rofi, `n` notification, `l` lock preview,
+  `o/i/r` opacity up/down/reset…).
 - Control from outside: `bash scripts/preview-actions.sh status|kitty|rofi|...`.
 
 Validate without a compositor:
