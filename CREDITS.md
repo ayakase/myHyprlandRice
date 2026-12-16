@@ -15,5 +15,10 @@ Catppuccin, plus local customisations.
   bluetooth-battery, mediastatus) — local customisations in this repository.
 - Rofi style 1 — based on HyDE's style_1.rasi, originally derived from
   prasanthrangan/hyprdots (GPL-3.0).
+- Wallpaper (`assets/wallpaper.jpg`, 3840x2400) — original illustration
+  generated for this repository, anonymous character, no existing franchise.
+  Released under GPL-3.0 together with the rest of the rice. `wall.thmb` and
+  `wall.blur` are crops/blurs of the same image
+  (`scripts/make-wallpaper-assets.sh`).
 
 If you redistribute this repository, keep this file and the GPL-3.0 LICENSE.

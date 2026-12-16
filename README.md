@@ -107,12 +107,24 @@ backup before removing only the files listed in its manifest.
 
 GPL-3.0. See `LICENSE` and `CREDITS.md` (HyDE, Catppuccin).
 
+## Wallpaper
+
+`home/.local/share/static-rice/assets/wallpaper.jpg` is an original
+3840x2400 illustration made for this repository (no existing franchise or
+character). It is distributed under the same GPL-3.0 license as the rest of
+the rice. The rofi background images are derived from it; rebuild them after
+changing the wallpaper:
+
+```bash
+bash scripts/make-wallpaper-assets.sh            # uses assets/wallpaper.jpg
+bash scripts/make-wallpaper-assets.sh my-wall.jpg  # or any 16:10 image
+```
+
+`awww` sets it with `--resize crop`, so any aspect ratio works, but 16:10
+(3840x2400) fills the panel without cropping.
+
 ## Before publishing publicly
 
-- `home/.local/share/static-rice/assets/wallpaper.jpg` is the original
-  Windows XP “Bliss” wallpaper from the source machine. It is fine for a
-  private repo, but replace it with an open-licensed image (or exclude it)
-  before public distribution.
 - `screenshots/waybar-clean.png` is sanitized (Wi-Fi SSID and OpenRouter
   balance are blurred). Replace it with your own preview if you change the
   wallpaper.
