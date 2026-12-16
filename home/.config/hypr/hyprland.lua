@@ -556,6 +556,8 @@ if os.getenv("STATIC_RICE_TEST") == "1" then
     hl.bind("p", test_exec("bash " .. BIN .. "/screenshot.sh snip"), { description = "[Preview test] screenshot region" })
     hl.bind("s", test_exec("bash " .. BIN .. "/screenshot.sh full"), { description = "[Preview test] screenshot full" })
     hl.bind("o", test_exec("bash " .. BIN .. "/hypr-opacity up"), { description = "[Preview test] opacity up" })
+    hl.bind("i", test_exec("bash " .. BIN .. "/hypr-opacity down"), { description = "[Preview test] opacity down" })
+    hl.bind("r", test_exec("bash " .. BIN .. "/hypr-opacity reset"), { description = "[Preview test] opacity reset" })
     hl.bind("l", test_exec("hyprlock -c " .. CONF .. "/hypr/hyprlock.conf"), { description = "[Preview test] lock preview only" })
     hl.bind("e", test_exec("bash " .. BIN .. "/logout-menu.sh"), { description = "[Preview test] test-safe logout menu" })
     hl.bind("x", function()

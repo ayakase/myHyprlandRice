@@ -47,11 +47,14 @@ case "${1:-status}" in
   lock)         run_in_preview "hyprlock -c $CONF/hypr/hyprlock.conf" ;;
   unlock)       pkill -9 -f "hyprlock -c $CONF/hypr/hyprlock.conf" 2>/dev/null || true ;;
   logout-menu)  run_in_preview "bash $DATA/bin/logout-menu.sh" ;;
+  opacity-up)   run_in_preview "bash $DATA/bin/hypr-opacity up" ;;
+  opacity-down) run_in_preview "bash $DATA/bin/hypr-opacity down" ;;
+  opacity-reset) run_in_preview "bash $DATA/bin/hypr-opacity reset" ;;
   screenshot)   run_in_preview "bash $DATA/bin/screenshot.sh snip" ;;
   screenshot-full) run_in_preview "bash $DATA/bin/screenshot.sh full" ;;
   exit)         hyprctl -i "$SIG" dispatch 'hl.dsp.exit()' >/dev/null 2>&1 ;;
   *)
-    echo "usage: $0 {status|kitty|rofi|windows|clipboard|keybinds|notify|dolphin|firefox|code|btop|lock|unlock|logout-menu|screenshot|screenshot-full|exit}" >&2
+    echo "usage: $0 {status|kitty|rofi|windows|clipboard|keybinds|notify|dolphin|firefox|code|btop|lock|unlock|logout-menu|screenshot|screenshot-full|opacity-up|opacity-down|opacity-reset|exit}" >&2
     exit 2
     ;;
 esac
