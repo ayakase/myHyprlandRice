@@ -321,7 +321,7 @@ hl.window_rule({
 -- Per-application opacity rules (live user config)
 local opacity_rules = {
   { name = "dolphin", class = "org.kde.dolphin", opacity = "0.97 override 0.97 override 0.97 override" },
-  { name = "kitty", class = "kitty", opacity = "0.74 override 0.74 override 0.74 override" },
+  { name = "kitty", class = "kitty", opacity = "1.00 override 1.00 override 1.00 override" },
   { name = "vivaldi-stable", class = "vivaldi-stable", opacity = "1.00 override 1.00 override 1.00 override" },
   { name = "com.microsoft.VSCode", class = "com.microsoft.VSCode", opacity = "0.92 override 0.92 override 0.92 override" },
   { name = "discord", class = "discord", opacity = "1.00 override 1.00 override 1.00 override" },
@@ -332,6 +332,7 @@ local opacity_rules = {
   { name = "rog-control-center", class = "org.opengamingcollective.rog-control-center", opacity = "1.00 override 1.00 override 1.00 override" },
   { name = "Neon Stickman 2D", class = "Neon Stickman 2D", opacity = "1.00 override 1.00 override 1.00 override" },
   { name = "Godot", class = "Godot", opacity = "1.00 override 1.00 override 1.00 override" },
+  { name = "aquamarine", class = "aquamarine", opacity = "1.00 override 1.00 override 1.00 override" },
 }
 for _, r in ipairs(opacity_rules) do
   hl.window_rule({
@@ -340,6 +341,60 @@ for _, r in ipairs(opacity_rules) do
     opacity = r.opacity,
   })
 end
+
+-- ----------------------------------------------------------------------------
+-- User additions ported from the live 2026-12-19 session
+-- (Kando, hyde-viz, Quickshell morph panel)
+-- ----------------------------------------------------------------------------
+
+-- Kando: floating full-screen menu, opened with CTRL + Space.
+hl.window_rule({
+  name = "kando",
+  match = {
+    class = "menu.kando.Kando",
+    title = "Kando Menu",
+  },
+  no_blur = true,
+  opaque = true,
+  move = { -67, -55 },
+  rounding = 0,
+  size = { "100%", "100%" },
+  border_size = 0,
+  no_anim = true,
+  float = true,
+  pin = true,
+})
+
+hl.bind("CTRL + Space", hl.dsp.global("menu.kando.Kando:main-menu"), {
+  description = "[Utilities] Kando menu",
+})
+
+hl.on("hyprland.start", function()
+  hl.exec_cmd("/opt/kando/Kando.AppImage")
+end)
+
+-- hyde-viz: music visualizer HUD slides down under the waybar.
+hl.on("hyprland.start", function()
+  hl.exec_cmd(HOME .. "/.local/bin/hyde-viz start")
+end)
+
+hl.bind("SUPER + SHIFT + M", hl.dsp.exec_cmd(HOME .. "/.local/bin/hyde-viz toggle"), {
+  description = "[Utilities|Media] music visualizer",
+})
+
+-- Let hyde-viz animate its own layer surface.
+hl.layer_rule({
+  name = "hyde_viz_noanim",
+  match = { namespace = "hyde-viz" },
+  no_anim = true,
+})
+
+-- Quickshell morph panel animates itself in QML.
+hl.layer_rule({
+  name = "quickshell_morph_no_anim",
+  match = { namespace = "^quickshell-morph$" },
+  no_anim = true,
+})
 
 -- ----------------------------------------------------------------------------
 -- Helper functions for binds
