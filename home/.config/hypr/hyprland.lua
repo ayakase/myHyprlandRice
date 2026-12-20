@@ -453,7 +453,7 @@ local MOD = "SUPER"
 -- ----------------------------------------------------------------------------
 hl.bind(MOD .. " + T", hl.dsp.exec_cmd("kitty"), { description = "[Launcher|Apps] terminal emulator" })
 hl.bind(MOD .. " + E", hl.dsp.exec_cmd("dolphin"), { description = "[Launcher|Apps] file explorer" })
-hl.bind(MOD .. " + B", hl.dsp.exec_cmd("firefox"), { description = "[Launcher|Apps] browser" })
+hl.bind(MOD .. " + B", hl.dsp.exec_cmd("vivaldi"), { description = "[Launcher|Apps] browser" })
 hl.bind(MOD .. " + C", hl.dsp.exec_cmd("code"), { description = "[Launcher|Apps] text editor" })
 hl.bind("CTRL + SHIFT + ESCAPE", hl.dsp.exec_cmd("kitty -e btop"), { description = "[Launcher|Apps] system monitor" })
 
