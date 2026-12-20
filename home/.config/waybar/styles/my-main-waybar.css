@@ -1,0 +1,8 @@
+/* my-main-waybar - variant clone tu layout 02
+ *
+ * Style: glass-island (bar kinh noi, bo tron, chip phang)
+ * Doi lai giao dien cu: sua dong @import ben duoi ve
+ *   @import "/home/lunaprism/.local/share/waybar/styles/hyprdots.css";
+ */
+
+@import "/home/lunaprism/.config/waybar/styles/glass-island.css";

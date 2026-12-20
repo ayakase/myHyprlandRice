@@ -634,3 +634,10 @@ end)
 hl.on("hyprland.shutdown", function()
   hl.exec_cmd("bash " .. BIN .. "/session-stop.sh")
 end)
+
+
+hl.window_rule({
+    name = "opacity-kitty",
+    match = { class = "kitty" },
+    opacity = "0.92 override 0.92 override 0.92 override",
+})

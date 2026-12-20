@@ -1,0 +1,205 @@
+{
+  "version": "3.0.0-alpha.1",
+  "menus": [
+    {
+      "root": {
+        "name": "Main Menu",
+        "icon": "apps",
+        "iconTheme": "material-symbols-rounded",
+        "type": "root",
+        "activateWorkflow": {
+          "quickSelectKey": "Backspace",
+          "actions": []
+        },
+        "children": [
+          {
+            "name": "Dolphin",
+            "icon": "folder_copy",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "execute-command",
+                  "command": "dolphin",
+                  "detached": true,
+                  "isolated": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "Vivaldi",
+            "icon": "bring_your_own_ip",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "execute-command",
+                  "command": "/usr/bin/vivaldi-stable",
+                  "detached": true,
+                  "isolated": false
+                },
+                {
+                  "type": "close-menu"
+                }
+              ]
+            }
+          },
+          {
+            "name": "Forward",
+            "icon": "arrow_forward",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "inhibit-shortcuts"
+                },
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "simulate-hotkey",
+                  "hotkey": "AltLeft+ArrowRight"
+                }
+              ]
+            }
+          },
+          {
+            "name": "Visual Studio Code",
+            "icon": "code_xml",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "execute-command",
+                  "command": "code",
+                  "detached": true,
+                  "isolated": false
+                },
+                {
+                  "type": "close-menu"
+                }
+              ]
+            }
+          },
+          {
+            "name": "System",
+            "icon": "power_settings_new",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "inhibit-shortcuts"
+                },
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "simulate-hotkey",
+                  "hotkey": "ControlLeft+AltLeft+Delete"
+                }
+              ]
+            }
+          },
+          {
+            "name": "Clipboard",
+            "icon": "lab_profile",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "inhibit-shortcuts"
+                },
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "simulate-hotkey",
+                  "hotkey": "MetaLeft+KeyV"
+                }
+              ]
+            }
+          },
+          {
+            "name": "Backward",
+            "icon": "arrow_back",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "inhibit-shortcuts"
+                },
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "simulate-hotkey",
+                  "hotkey": "AltLeft+ArrowLeft"
+                }
+              ]
+            }
+          },
+          {
+            "name": "Bluetooth Manager",
+            "icon": "bluetooth",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "execute-command",
+                  "command": "blueman-manager",
+                  "detached": true,
+                  "isolated": false
+                },
+                {
+                  "type": "close-menu"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "shortcut": "",
+      "shortcutID": "main-menu",
+      "centered": false,
+      "anchored": false,
+      "hoverMode": false,
+      "tags": []
+    },
+    {
+      "root": {
+        "name": "New Menu",
+        "icon": "apps",
+        "iconTheme": "material-symbols-rounded",
+        "type": "root",
+        "activateWorkflow": {
+          "quickSelectKey": "Backspace",
+          "actions": [
+            {
+              "type": "close-menu"
+            }
+          ]
+        },
+        "children": []
+      },
+      "shortcut": "",
+      "shortcutID": "",
+      "centered": false,
+      "anchored": false,
+      "hoverMode": false,
+      "tags": []
+    }
+  ],
+  "collections": []
+}
