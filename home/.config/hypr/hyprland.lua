@@ -374,10 +374,8 @@ hl.on("hyprland.start", function()
 end)
 
 -- hyde-viz: music visualizer HUD slides down under the waybar.
-hl.on("hyprland.start", function()
-  hl.exec_cmd(HOME .. "/.local/bin/hyde-viz start")
-end)
-
+-- Not autostarted: it used to pop open on every media playback.
+-- Press SUPER + SHIFT + M to open it manually.
 hl.bind("SUPER + SHIFT + M", hl.dsp.exec_cmd(HOME .. "/.local/bin/hyde-viz toggle"), {
   description = "[Utilities|Media] music visualizer",
 })
